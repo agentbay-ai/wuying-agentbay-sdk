@@ -6,6 +6,8 @@ import (
 )
 
 type iCreateMcpSessionShrinkRequest interface {
+	GetCustomParamsShrink() *string
+	SetCustomParamsShrink(v string) *CreateMcpSessionShrinkRequest
 	dara.Model
 	String() string
 	GoString() string
@@ -50,6 +52,7 @@ type iCreateMcpSessionShrinkRequest interface {
 }
 
 type CreateMcpSessionShrinkRequest struct {
+	CustomParamsShrink        *string `json:"CustomParams,omitempty" xml:"CustomParams,omitempty"`
 	Authorization             *string `json:"Authorization,omitempty" xml:"Authorization,omitempty"`
 	ContextId                 *string `json:"ContextId,omitempty" xml:"ContextId,omitempty"`
 	EnableRecord              *bool   `json:"EnableRecord,omitempty" xml:"EnableRecord,omitempty"`
@@ -252,4 +255,10 @@ func (s *CreateMcpSessionShrinkRequest) SetSkillsShrink(v string) *CreateMcpSess
 
 func (s *CreateMcpSessionShrinkRequest) Validate() error {
 	return dara.Validate(s)
+}
+
+func (s *CreateMcpSessionShrinkRequest) GetCustomParamsShrink() *string { return s.CustomParamsShrink }
+func (s *CreateMcpSessionShrinkRequest) SetCustomParamsShrink(v string) *CreateMcpSessionShrinkRequest {
+	s.CustomParamsShrink = &v
+	return s
 }

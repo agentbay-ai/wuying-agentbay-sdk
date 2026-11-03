@@ -214,6 +214,16 @@ func (a *AgentBay) GetRegionID() string
 
 GetRegionID returns the region ID from config
 
+### GetSessionCustomParams
+
+```go
+func (a *AgentBay) GetSessionCustomParams(sessionToken string) (*SessionCustomParamsResult, error)
+```
+
+GetSessionCustomParams queries the custom parameters bound to a session token. It can be used to
+recover session information without an existing Session object. Failures are reported through the
+result's Success and ErrorMessage fields.
+
 ### List
 
 ```go
@@ -270,6 +280,18 @@ client, _ := agentbay.NewAgentBay(os.Getenv("AGENTBAY_API_KEY"), nil)
 result, _ := client.ListByStatus(SessionStatusRunning, nil, nil, nil)
 result, _ := client.ListByStatus("", nil, nil, nil) // No status filter
 ```
+
+### ModifySessionCustomParams
+
+```go
+func (a *AgentBay) ModifySessionCustomParams(sessionID string, customParams map[string]string) (*OperationResult, error)
+```
+
+ModifySessionCustomParams updates existing custom parameter values and adds new keys. Existing keys
+omitted from customParams are preserved. For example, updating {"tenant":"old","to_remove":"keep"}
+with {"tenant":"new","new_key":"value"} preserves "to_remove", updates "tenant", and adds "new_key".
+The session ID, map, and each value must be non-empty. Values are sent as-is. Failures are reported
+through the result's Success and ErrorMessage fields.
 
 ### Related Functions
 

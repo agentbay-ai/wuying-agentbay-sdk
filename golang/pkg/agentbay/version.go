@@ -46,7 +46,7 @@ func getVersion() string {
 	}
 
 	// Fallback to default version (used in development)
-	return "0.22.1"
+	return "0.23.0"
 }
 
 // isReleaseVersion checks if this is a release build

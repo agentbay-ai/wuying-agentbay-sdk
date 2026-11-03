@@ -6,6 +6,8 @@ import (
 )
 
 type iCreateMcpSessionRequest interface {
+	GetCustomParams() map[string]*string
+	SetCustomParams(v map[string]*string) *CreateMcpSessionRequest
 	dara.Model
 	String() string
 	GoString() string
@@ -50,6 +52,7 @@ type iCreateMcpSessionRequest interface {
 }
 
 type CreateMcpSessionRequest struct {
+	CustomParams        map[string]*string                            `json:"CustomParams,omitempty" xml:"CustomParams,omitempty"`
 	Authorization       *string                                       `json:"Authorization,omitempty" xml:"Authorization,omitempty"`
 	ContextId           *string                                       `json:"ContextId,omitempty" xml:"ContextId,omitempty"`
 	EnableRecord        *bool                                         `json:"EnableRecord,omitempty" xml:"EnableRecord,omitempty"`
@@ -372,4 +375,10 @@ func (s *CreateMcpSessionRequestPersistenceDataList) SetMountConfig(v *CreateMcp
 
 func (s *CreateMcpSessionRequestPersistenceDataList) Validate() error {
 	return dara.Validate(s)
+}
+
+func (s *CreateMcpSessionRequest) GetCustomParams() map[string]*string { return s.CustomParams }
+func (s *CreateMcpSessionRequest) SetCustomParams(v map[string]*string) *CreateMcpSessionRequest {
+	s.CustomParams = v
+	return s
 }

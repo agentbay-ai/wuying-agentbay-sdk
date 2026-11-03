@@ -16,6 +16,9 @@ type CreateSessionParams struct {
 	// Labels are custom labels for the Session. These can be used for organizing and filtering sessions.
 	Labels	map[string]string
 
+	// CustomParams are custom key-value parameters passed to the session as-is.
+	CustomParams	map[string]string
+
 	// ImageId specifies the image ID to use for the session.
 	ImageId	string
 
@@ -140,6 +143,14 @@ func (p *CreateSessionParams) WithContextSync(contextSyncs []*ContextSync) *Crea
 ```
 
 WithContextSync sets the context sync configurations for the session parameters.
+
+### WithCustomParams
+
+```go
+func (p *CreateSessionParams) WithCustomParams(customParams map[string]string) *CreateSessionParams
+```
+
+WithCustomParams sets the custom parameters and returns the updated parameters.
 
 ### WithEnableBrowserReplay
 

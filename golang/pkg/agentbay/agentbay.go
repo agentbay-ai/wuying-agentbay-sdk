@@ -221,6 +221,13 @@ func (a *AgentBay) Create(params *CreateSessionParams) (*SessionResult, error) {
 		Authorization: tea.String("Bearer " + a.APIKey),
 	}
 
+	if len(params.CustomParams) > 0 {
+		createSessionRequest.CustomParams = make(map[string]*string, len(params.CustomParams))
+		for key, value := range params.CustomParams {
+			createSessionRequest.CustomParams[key] = tea.String(value)
+		}
+	}
+
 	// Only set enable_record when user explicitly sets enable_browser_replay
 	// When nil (not set), don't send the field - let server decide the default
 	if params.EnableBrowserReplay != nil {
@@ -1506,6 +1513,13 @@ func (a *AgentBay) copyCreateSessionParams(params *CreateSessionParams) *CreateS
 		copy.Labels = make(map[string]string)
 		for k, v := range params.Labels {
 			copy.Labels[k] = v
+		}
+	}
+
+	if params.CustomParams != nil {
+		copy.CustomParams = make(map[string]string, len(params.CustomParams))
+		for key, value := range params.CustomParams {
+			copy.CustomParams[key] = value
 		}
 	}
 

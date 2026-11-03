@@ -230,6 +230,9 @@ func (client *Client) CreateMcpSessionWithOptions(tmpReq *CreateMcpSessionReques
 	}
 	request := &CreateMcpSessionShrinkRequest{}
 	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.CustomParams) {
+		request.CustomParamsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.CustomParams, dara.String("CustomParams"), dara.String("json"))
+	}
 	if !dara.IsNil(tmpReq.PersistenceDataList) {
 		request.PersistenceDataListShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.PersistenceDataList, dara.String("PersistenceDataList"), dara.String("json"))
 	}
@@ -238,6 +241,9 @@ func (client *Client) CreateMcpSessionWithOptions(tmpReq *CreateMcpSessionReques
 	}
 
 	body := map[string]interface{}{}
+	if !dara.IsNil(request.CustomParamsShrink) {
+		body["CustomParams"] = request.CustomParamsShrink
+	}
 	if !dara.IsNil(request.Authorization) {
 		body["Authorization"] = request.Authorization
 	}
@@ -348,6 +354,134 @@ func (client *Client) CreateMcpSession(request *CreateMcpSessionRequest) (_resul
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateMcpSessionResponse{}
 	_body, _err := client.CreateMcpSessionWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+func (client *Client) GetSessionCustomParamsWithOptions(request *GetSessionCustomParamsRequest, runtime *dara.RuntimeOptions) (_result *GetSessionCustomParamsResponse, _err error) {
+	_err = request.Validate()
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Authorization) {
+		query["Authorization"] = request.Authorization
+	}
+
+	if !dara.IsNil(request.SessionToken) {
+		query["SessionToken"] = request.SessionToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetSessionCustomParams"),
+		Version:     dara.String("2025-05-06"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("Anonymous"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetSessionCustomParamsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// # Get session custom parameters
+//
+// @param request - GetSessionCustomParamsRequest
+//
+// @return GetSessionCustomParamsResponse
+func (client *Client) GetSessionCustomParams(request *GetSessionCustomParamsRequest) (_result *GetSessionCustomParamsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{
+		Autoretry:   dara.Bool(true),
+		MaxAttempts: dara.Int(8),
+	}
+	_result = &GetSessionCustomParamsResponse{}
+	_body, _err := sessionCustomParamsWithDefaultRetry(client, 8, func(requestClient *Client) (*GetSessionCustomParamsResponse, error) {
+		return requestClient.GetSessionCustomParamsWithOptions(request, runtime)
+	})
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+func (client *Client) ModifySessionCustomParamsWithOptions(tmpReq *ModifySessionCustomParamsRequest, runtime *dara.RuntimeOptions) (_result *ModifySessionCustomParamsResponse, _err error) {
+	_err = tmpReq.Validate()
+	if _err != nil {
+		return _result, _err
+	}
+	request := &ModifySessionCustomParamsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.CustomParams) {
+		request.CustomParamsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.CustomParams, dara.String("CustomParams"), dara.String("json"))
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CustomParamsShrink) {
+		body["CustomParams"] = request.CustomParamsShrink
+	}
+	if !dara.IsNil(request.Authorization) {
+		body["Authorization"] = request.Authorization
+	}
+
+	if !dara.IsNil(request.SessionId) {
+		body["SessionId"] = request.SessionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifySessionCustomParams"),
+		Version:     dara.String("2025-05-06"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("Anonymous"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifySessionCustomParamsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// # Modify session custom parameters
+//
+// @param request - ModifySessionCustomParamsRequest
+//
+// @return ModifySessionCustomParamsResponse
+func (client *Client) ModifySessionCustomParams(request *ModifySessionCustomParamsRequest) (_result *ModifySessionCustomParamsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{
+		Autoretry:   dara.Bool(true),
+		MaxAttempts: dara.Int(3),
+	}
+	_result = &ModifySessionCustomParamsResponse{}
+	_body, _err := sessionCustomParamsWithDefaultRetry(client, 3, func(requestClient *Client) (*ModifySessionCustomParamsResponse, error) {
+		return requestClient.ModifySessionCustomParamsWithOptions(request, runtime)
+	})
 	if _err != nil {
 		return _result, _err
 	}

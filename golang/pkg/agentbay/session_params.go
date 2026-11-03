@@ -13,6 +13,9 @@ type CreateSessionParams struct {
 	// Labels are custom labels for the Session. These can be used for organizing and filtering sessions.
 	Labels map[string]string
 
+	// CustomParams are custom key-value parameters passed to the session as-is.
+	CustomParams map[string]string
+
 	// ImageId specifies the image ID to use for the session.
 	ImageId string
 
@@ -71,6 +74,12 @@ func NewCreateSessionParams() *CreateSessionParams {
 // WithLabels sets the labels for the session parameters and returns the updated parameters.
 func (p *CreateSessionParams) WithLabels(labels map[string]string) *CreateSessionParams {
 	p.Labels = labels
+	return p
+}
+
+// WithCustomParams sets the custom parameters and returns the updated parameters.
+func (p *CreateSessionParams) WithCustomParams(customParams map[string]string) *CreateSessionParams {
+	p.CustomParams = customParams
 	return p
 }
 
